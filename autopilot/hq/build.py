@@ -796,6 +796,9 @@ try:
     _done7 = len(_real)
     out["week_review"] = {"show": _wd in (6, 0), "week_of": (_nowpt.date() - dt.timedelta(days=(_wd + 1) % 7 if _wd != 6 else 0)).isoformat(),
                           "done": _done7, "planned": None,
+                          # 2026-11-29: done covers the rolling 7 days ending now; week_of is the review date (Sunday).
+                          "period_start": (_nowpt.date() - dt.timedelta(days=6)).isoformat(), "period_end": _nowpt.date().isoformat(),
+                          "label": f"{(_nowpt - dt.timedelta(days=6)).strftime('%-d %b')}–{_nowpt.strftime('%-d %b')}",
                           "planned_note": "No machine-readable weekly plan yet; Sinny's Sunday review lists the plan.",
                           "wins": (out.get("wins") or [])[:5]}
 except Exception:
