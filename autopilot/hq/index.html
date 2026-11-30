@@ -325,11 +325,14 @@ function nowCard(d,M,Qn){
       ${ppl.slice(0,2).map(p=>`<p><b>${esc(p.name)}</b>${p.who?` · ${esc(p.who)}`:""}${p.last_time?`<br><span style="opacity:.8">Last time: ${esc(p.last_time)}</span>`:""}</p>`).join("")}
       ${(m.questions||[]).length?`<ul>${m.questions.slice(0,3).map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`:""}
       ${m.id?`<a class="cta" href="classic.html#m-${esc(encodeURIComponent(m.id))}">Full brief →</a>`:""}</section>`}
-  if(M.kind==="week"){const n=M.n, i=n?Qn.indexOf(n):-1, W=M.wr, wins=W&&Array.isArray(W.wins)?W.wins.filter(w=>w&&w.text).slice(0,5):[];
-    return `<section class="now week">${doodle("week")}<div class="k">${W?"Week in review":"Week plan"}</div>${W&&(W.label||W.week_of)?`<p class="dim" style="margin:0 0 4px;font-size:13px">${W.label?esc(W.label):"Sunday review · "+esc(dayLbl(asDay(W.week_of)))}</p>`:""}
-      ${W?`<div class="row2"><div><div class="n mono">${num(W.done)??"—"}</div><div class="l">tasks done${W.label?"":" this week"}</div></div>${num(W.planned)!=null?`<div><div class="n mono">${W.planned}</div><div class="l">planned</div></div>`:""}${streakNum(d)?`<div><div class="n mono">🔥 ${streakNum(d)}</div><div class="l">day streak</div></div>`:""}</div>
-        ${wins.length?`<div class="k" style="margin-top:14px">Wins</div><ul>${wins.map(w=>`<li>${link(w.url)?`<a href="${esc(link(w.url))}" target="_blank" rel="noopener" >${esc(w.text)}</a>`:esc(w.text)}</li>`).join("")}</ul>`:""}`:""}
-      ${n?`<h2 style="margin-top:${W?16:8}px${W?";font-size:19px":""}">${esc(n.title)}</h2>${n.detail?`<p>${esc(n.detail)}</p>`:""}${answers(n,i)}`:""}</section>`}
+  if(M.kind==="week"){const n=M.n, i=n?Qn.indexOf(n):-1, W=M.wr, wins=W&&Array.isArray(W.wins)?W.wins.filter(w=>w&&w.text).slice(0,n?3:5):[];
+    const winsH=wins.length?`<div class="k" style="margin-top:14px">${n?"Last week's wins":"Wins"}</div><ul>${wins.map(w=>`<li>${link(w.url)?`<a href="${esc(link(w.url))}" target="_blank" rel="noopener">${esc(w.text)}</a>`:esc(w.text)}</li>`).join("")}</ul>`:"";
+    const span=W&&(W.label||W.week_of)?(W.label?esc(W.label):"Sunday review · "+esc(dayLbl(asDay(W.week_of)))):"";
+    if(n) // the decision comes first; the review is context underneath
+      return `<section class="now week">${doodle("week")}<div class="k">Week plan</div><h2>${esc(n.title)}</h2>${n.detail?`<p>${esc(n.detail)}</p>`:""}${answers(n,i)}
+        ${W?`<p class="dim" style="margin:16px 0 0;font-size:13px;border-top:2px dashed var(--frame2);padding-top:10px">Last week${span?" ("+span+")":""}: <b class="mono">${num(W.done)??"—"}</b> tasks done${streakNum(d)?` · 🔥 ${streakNum(d)}-day streak`:""}</p>`:""}${winsH}</section>`;
+    return `<section class="now week">${doodle("week")}<div class="k">Week in review</div>${span?`<p class="dim" style="margin:0 0 4px;font-size:13px">${span}</p>`:""}
+      <div class="row2"><div><div class="n mono">${num(W.done)??"—"}</div><div class="l">tasks done${W.label?"":" this week"}</div></div>${num(W.planned)!=null?`<div><div class="n mono">${W.planned}</div><div class="l">planned</div></div>`:""}${streakNum(d)?`<div><div class="n mono">🔥 ${streakNum(d)}</div><div class="l">day streak</div></div>`:""}</div>${winsH}</section>`}
   if(M.kind==="morning"){const c=capToday(d), first=Qn.find(notLater), nb=(Array.isArray(d.calendar_blocks)?d.calendar_blocks:[]).filter(b=>b&&isDate(b.start)&&ptDay(b.start)===ptDay(NOW())&&new Date(b.start)>NOW()).sort((x,y)=>new Date(x.start)-new Date(y.start))[0];
     return `<section class="now">${doodle("sun")}<div class="k">Today · ${esc(dayLbl(NOW()))}</div>
       <h2>${first?esc(first.title):"A clear morning. Nothing needs you ✨"}</h2>${!first&&nb?`<p>First on the calendar: ${esc(tm(nb.start))} · ${esc(nb.title||({meeting:"Meeting",class:"Class",focus:"Focus"})[nb.kind]||"Busy")}</p>`:""}${first&&dueOf(first)?`<p>${esc(dueOf(first).txt)}${num(first.est_min)?` · about ${first.est_min} min`:""}</p>`:""}

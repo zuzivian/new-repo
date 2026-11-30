@@ -108,3 +108,4 @@ Running list from the fresh-eyes critic passes (persona: Nat checks HQ on his ph
 | — | Weekly visual QA (28 Nov): 5 moments x 390/1280 with live data - no overflow/clip/NaN, AA clean; fixed desktop "On track?" heading flush against the Usage window (stale #goals margin rule) | done | R68e |
 | — | needs with stale:true sink to the bottom, never count as needing Nat, never drive the Now/week card (Fleet Ops retitled W48 plan) | done | R68f |
 | — | Week-in-review card: nameplate shortened (was truncated at 390); neutral "Sunday review · <date>" subline instead of "from <week_of>" | done | R71 |
+| — | Week card: when a week-plan need exists, the decision + one-tap answers come first; last-week review becomes a compact line + top 3 wins (W49 was buried under 5 wins) | done | R73 |
