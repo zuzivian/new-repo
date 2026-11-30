@@ -794,12 +794,19 @@ try:
                       "--format=", "--", "requests/done"], capture_output=True, text=True, timeout=20).stdout.split()
     _real = [f for f in dict.fromkeys(_log7) if f.endswith(".md") and not _re2.search(r"-(binny|pinny|minny)-r-|drive-inbox|notion-tasks-sync|heartbeat|usage-reading", f)]
     _done7 = len(_real)
+    # 2026-11-29: link Sinny's latest weekly review (ops-bus reviews/YYYY-Wnn.md, last 8 days) instead of the stale note.
+    _wk_note, _wk_url = "No machine-readable weekly plan yet; Sinny's Sunday review lists the plan.", None
+    _revs = sorted(f for f in os.listdir("/home/user/ops-bus/reviews") if _re2.match(r"\d{4}-W\d{2}\.md$", f))
+    if _revs and (dt.datetime.now().timestamp() - os.path.getmtime(os.path.join("/home/user/ops-bus/reviews", _revs[-1]))) < 8 * 86400:
+        _wk_note = f"Plan: {_revs[-1][:-3]} review (Sinny); accept it in Needs."
+        _wk_url = f"https://github.com/zuzivian/ops-bus/blob/main/reviews/{_revs[-1]}"
     out["week_review"] = {"show": _wd in (6, 0), "week_of": (_nowpt.date() - dt.timedelta(days=(_wd + 1) % 7 if _wd != 6 else 0)).isoformat(),
                           "done": _done7, "planned": None,
                           # 2026-11-29: done covers the rolling 7 days ending now; week_of is the review date (Sunday).
                           "period_start": (_nowpt.date() - dt.timedelta(days=6)).isoformat(), "period_end": _nowpt.date().isoformat(),
                           "label": f"{(_nowpt - dt.timedelta(days=6)).strftime('%-d %b')}–{_nowpt.strftime('%-d %b')}",
-                          "planned_note": "No machine-readable weekly plan yet; Sinny's Sunday review lists the plan.",
+                          "planned_note": _wk_note,
+                          "review_url": _wk_url,
                           "wins": (out.get("wins") or [])[:5]}
 except Exception:
     out["week_review"] = None
