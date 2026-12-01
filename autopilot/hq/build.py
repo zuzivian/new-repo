@@ -30,6 +30,10 @@ cfg = load(os.path.join(HERE, "..", "config.json"))
 state = load(os.path.join(scratch, "state.json"))
 usage = load(os.path.join(scratch, "usage.json"), {})
 primers = load(os.path.join(scratch, "primers.json"), {"primers": []})
+# Privacy: HQ is a public repo. Brief sources sometimes name the calendar owner's address
+# (e.g. "Google Calendar event 'x' (someone@school.edu)"); drop any email address before publishing.
+_EMAIL = re.compile(r"\s*\(?[\w.+-]+@[\w-]+\.[\w.]+\)?")
+primers = json.loads(_EMAIL.sub("", json.dumps(primers)))
 
 reset = dt.datetime.fromisoformat(state["week"]["reset"])
 week_start = reset - dt.timedelta(days=7)
