@@ -88,13 +88,13 @@ cost = {"providers": sorted(({"provider": k, "usd": round(sum(m["usd"] for m in 
         "other": usage.get("other", [])}
 cost["total"] = round(sum(p["usd"] for p in cost["providers"]), 2)
 
-# Spend by STRATEGY pillar (career / digigov / growth / relationships / fleet_hq) so HQ can compare effort to the split.
+# Spend by STRATEGY pillar (career / personal_builds / growth / relationships / fleet_hq; digigov kept for history) so HQ can compare effort to the split.
 PILLAR_OF = {"natwong-dev": "career", "ad-constellation": "career", "skyviu": "career", "jbooks": "career",
              "career": "career", "digitizing-government": "digigov", "digigov": "digigov",
              "relationships": "relationships", "growth": "growth", "exponent": "growth",
              "derby-day": "growth", "temasek-1360": "growth", "ring-studio": "growth",
              "HQ": "fleet_hq", "new-repo": "fleet_hq", "ops-bus": "fleet_hq", "fleet": "fleet_hq",
-             "Sinny": "fleet_hq", "rides": "growth"}
+             "Sinny": "fleet_hq", "rides": "personal_builds", "floating-bridge": "personal_builds", "bridge": "personal_builds"}
 PAUSED_PROJECTS = {"digitizing-government", "digigov"}  # Nat 24 Nov: digigov dead until revived
 spend_rows = sorted(
     ({"project": k, "usd": round(v, 2), "tier": tier_of.get(k, "maintenance"),
@@ -600,6 +600,11 @@ def _blocked():
     return rows[:14]
 
 def _allocation():
+    # 2026-12-01 Nat W49 (rules.md 209): the standing split lives in state.pace_mode.split; prefer it.
+    sp = (state.get("pace_mode") or {}).get("split")
+    if isinstance(sp, dict) and sp:
+        ren = {"fleet": "fleet_hq"}
+        return {ren.get(k, k): int(v) for k, v in sp.items() if isinstance(v, (int, float))}
     try:
         line = next(l for l in open(OPS + "/STRATEGY.md") if re.match(r"\s*Career\s+\d+", l))
         keys = {"career": "career", "digitizing government": "digigov", "growth": "growth",
