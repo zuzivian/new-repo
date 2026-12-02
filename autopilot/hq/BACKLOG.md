@@ -86,7 +86,7 @@ Running list from the fresh-eyes critic passes (persona: Nat checks HQ on his ph
 | 5 | Career: 8 applied (tile), 12 (chart, applications sent), 17 (Gmail); "≈4 not in tracker" ≠ 17 − 8; no target number | done R23: headline applied_total; "No target set" until Nat picks one | R20 |
 | 7 | Growth tile "2/2 reached" but the popup note says slice 2 is in progress | fixed in data (R23) | R20 |
 | 8 | Relationships mixes 39/40, 39 of 100 for the year and 4 this wk; the popup charts classmates logged, not chats | partly done R21: "Year: 39/100", "1 to go by 12/12"; popup charts coffee chats per week (all sources until Pinny's series lands) R23 | R20 |
-| 6 | Life Focus says "All goals on track" while Fleet effort is far off plan | open (decide whether Focus should cover the fleet) | R20 |
+| 6 | Life Focus says "All goals on track" while Fleet effort is far off plan | won't do (Sinny, R77: Focus stays about Nat; the fleet gap lives in Effort by pillar) | R20 |
 | — | Week plan need on Sun/Mon gets its own card | done | R18 |
 | — | Gmail scan counts beside the Notion funnel | done | R18 |
 | — | Desktop keyboard shortcuts; one-line phone header; 2-line tile labels | done | R19 |
