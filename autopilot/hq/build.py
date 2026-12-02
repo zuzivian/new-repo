@@ -94,7 +94,7 @@ PILLAR_OF = {"natwong-dev": "career", "ad-constellation": "career", "skyviu": "c
              "relationships": "relationships", "growth": "growth", "exponent": "growth",
              "derby-day": "growth", "temasek-1360": "growth", "ring-studio": "growth",
              "HQ": "fleet_hq", "new-repo": "fleet_hq", "ops-bus": "fleet_hq", "fleet": "fleet_hq",
-             "Sinny": "fleet_hq", "rides": "personal_builds", "floating-bridge": "personal_builds", "bridge": "personal_builds"}
+             "Sinny": "fleet_hq", "rides": "personal_builds", "floating-bridge": "personal_builds", "bridge": "personal_builds", "sgraphs": "personal_builds"}
 PAUSED_PROJECTS = {"digitizing-government", "digigov"}  # Nat 24 Nov: digigov dead until revived
 spend_rows = sorted(
     ({"project": k, "usd": round(v, 2), "tier": tier_of.get(k, "maintenance"),
