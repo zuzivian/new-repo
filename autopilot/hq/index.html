@@ -466,6 +466,24 @@ function usageRow(d){ // compact weekly usage for the five plan accounts; tap ->
     const bar=r.nolimit?`<div class="bar thin nl"></div>`:r.u==null?`<div class="bar thin empty"></div>`
       :`<div class="bar thin"><i style="width:${max?100:Math.max(r.u*100,r.u>0?1.5:0).toFixed(1)}%;background:${max?"var(--hp-y)":behind?"var(--hp-y)":"var(--acc)"}"></i>${r.tg!=null?`<s style="left:${Math.round(r.tg*100)}%"></s>`:""}</div>`;
     return `<a class="urow${behind?" behind":""}" href="#fleet" aria-label="${esc(r.name)}: ${esc(val)}${r.tg!=null&&r.u!=null&&!max?` of weekly, target ${esc(P(r.tg))}`:""}"><span class="uav">${face(r)}</span><span class="un">${esc(r.name)}</span>${bar}<span class="uv mono">${esc(val)}</span></a>`}).join("")}</div>`}
+/* effort by pillar: this week's spend share vs the target split in data.allocation */
+const PILLAR_LBL={career:"Career",personal_builds:"Personal builds",growth:"Growth",relationships:"Relationships",fleet_hq:"Fleet/HQ",reserve:"Reserve"};
+function effortByPillar(d){
+  const A=d.allocation&&typeof d.allocation==="object"?d.allocation:null, SP=(Array.isArray(d.spend)?d.spend:[]).filter(s=>s&&num(s.usd)>0);
+  if(!A&&!SP.length) return "";
+  const tot=SP.reduce((a,s)=>a+num(s.usd),0), by={};
+  SP.forEach(s=>{const k=s.pillar||"_none"; by[k]=(by[k]||0)+num(s.usd)});
+  const keys=[...Object.keys(PILLAR_LBL).filter(k=>(A&&num(A[k])!=null)||by[k]),...Object.keys(by).filter(k=>!PILLAR_LBL[k]&&k!=="_none")];
+  if(by._none) keys.push("_none");
+  const rows=keys.map(k=>{const L=PILLAR_LBL[k]||(k==="_none"?"No pillar":k), t=A?num(A[k]):null, res=k==="reserve", act=res||!tot?null:(by[k]||0)/tot*100;
+    const gap=act!=null&&t!=null?Math.round(act-t):null;
+    const note=res?"unassigned":gap==null?"":Math.abs(gap)<=5?`<span style="color:var(--good)">on target</span>`:`<span style="color:var(--${gap>0?"warn":"bad"})">${gap>0?"+":"−"}${Math.abs(gap)} pts</span>`;
+    const col=gap==null?"var(--line)":Math.abs(gap)<=5?"var(--hp-g)":gap>0?"var(--hp-y)":"var(--hp-r)";
+    return `<div class="brow"><span>${esc(L)}</span><span class="mono">${act==null?"—":Math.round(act)+"%"} / ${t==null?"—":Math.round(t)+"%"}</span></div>
+      <div class="bar thin" role="img" aria-label="${esc(L)}: ${act==null?(res?"unassigned":"no reading"):Math.round(act)+"% of spend"}, target ${t==null?"not set":Math.round(t)+"%"}"><i style="width:${act==null?0:Math.min(100,act).toFixed(1)}%;background:${col}"></i>${t!=null?`<s style="left:${Math.min(100,t)}%"></s>`:""}</div>
+      ${note?`<div class="dim" style="font-size:12px;margin-top:3px">${note}</div>`:""}`}).join("");
+  return `<h3 class="sec">Effort by pillar <span class="c">actual / target</span></h3>
+    <div class="card"><div class="dim" style="font-size:12px;margin-bottom:4px">Share of this week's spend${tot?` ($${tot.toFixed(0)})`:""}. Tick marks the target.${A?"":" No target split set yet."}</div>${rows}</div>`}
 function projects(d){ // board[] as one quest-log window: last push + next step; dormant ones folded
   const B=(Array.isArray(d.board)?d.board:[]).filter(p=>p&&p.project);
   if(!B.length) return "";
@@ -499,6 +517,7 @@ function fleetView(d){
         ${gauge(r)}</div></div>`).join("")}</div>
     </div><div class="col">
     ${projects(d)}
+    ${effortByPillar(d)}
     <h3 class="sec">Burn by project <span class="c">this week</span></h3>
     <div class="card">${basis?`<div class="dim" style="font-size:12px;margin-bottom:8px">${esc(basis)}</div>`:""}
       ${SP.length?SP.map(s=>`<div class="brow${paused(s)?" pz":""}"><span>${esc(s.project==="new-repo"?"HQ":s.project)}${paused(s)?" · paused":""}</span><span class="mono">$${s.usd.toFixed(0)}</span></div><div class="bar thin"><i style="width:${(s.usd/maxc*100).toFixed(1)}%;background:${paused(s)?"var(--line)":"linear-gradient(90deg,var(--acc),var(--acc2))"}"></i></div>`).join("")

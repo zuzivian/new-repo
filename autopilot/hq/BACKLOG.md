@@ -109,3 +109,4 @@ Running list from the fresh-eyes critic passes (persona: Nat checks HQ on his ph
 | — | needs with stale:true sink to the bottom, never count as needing Nat, never drive the Now/week card (Fleet Ops retitled W48 plan) | done | R68f |
 | — | Week-in-review card: nameplate shortened (was truncated at 390); neutral "Sunday review · <date>" subline instead of "from <week_of>" | done | R71 |
 | — | Week card: when a week-plan need exists, the decision + one-tap answers come first; last-week review becomes a compact line + top 3 wins (W49 was buried under 5 wins) | done | R73 |
+| — | Fleet: "Effort by pillar" — per-pillar share of this week's spend vs data.allocation target (tick), human labels, reserve shown as unassigned, "—" when allocation/spend missing | done | R76 |
