@@ -428,7 +428,7 @@ def _goals():
                          "offers": int(car.get("email_offers") or 0),
                          "rejected": int(car.get("email_rejections") or 0),
                          "interviews_parked": int(car.get("email_interviews_parked") or 0),
-                         "basis": "Gmail scan (reconciled)" + (f" {car.get('email_scan_at')[:10]}" if car.get("email_scan_at") else "") + f"; Notion tracker shows {car.get('applied')} applied"}
+                         "basis": "Gmail scan (reconciled)" + (f" {car.get('email_scan_at')[:10]}" if car.get("email_scan_at") else "") + f"; Notion tracker: {car.get('applied')} applied + {car.get('rejected')} rejected = {notion_sent} applied-or-later"}
     except Exception:
         pass
     for pillar, vals in (g.pop("overrides", None) or {}).items():
