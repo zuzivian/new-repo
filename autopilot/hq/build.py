@@ -137,6 +137,11 @@ for n in state.get("needs", []):
     for r, b in board.items():
         if r.lower() in t:
             b["needs"] += 1; break
+# 2026-12-06 Sinny: SGraphs tile, mirroring the bridge tile. SGraphs has no config.json project or state.workers row,
+# so seed it here; its next step comes from state.next_steps["sgraphs"]. Repo zuzivian/sgraphs (Sinny); "site" is the live page.
+board.setdefault("sgraphs", {"project": "sgraphs", "tier": "build", "enabled": True, "running": 0, "queued": 0,
+                             "codex": 0, "done": 1, "needs": 0, "paused": False, "site": "https://sggraphs.natwong.dev"})
+_SEEDED_REPOS = {"sgraphs": "sgraphs"}
 for b in board.values():
     if not b["enabled"]: b["status"] = "off"
     elif b["needs"]: b["status"] = "needs you"
@@ -479,7 +484,7 @@ _known_repos = {}
 for _p in cfg.get("projects", []):
     _rr = (_p.get("repo") or "").split("/")[-1]
     if _rr: _known_repos[_repo_of(_p["name"])] = _rr
-_known_repos.update({"HQ": "new-repo", "ops-bus": "ops-bus"})
+_known_repos.update({"HQ": "new-repo", "ops-bus": "ops-bus", **_SEEDED_REPOS})
 # A worker row may name its repo ("repo": "zuzivian/<name>") for projects not in config.json (e.g. rides), and a tier.
 for _w in state.get("workers", []):
     if isinstance(_w.get("repo"), str) and _w.get("project"):
