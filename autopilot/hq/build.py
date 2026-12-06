@@ -137,6 +137,10 @@ for n in state.get("needs", []):
     for r, b in board.items():
         if r.lower() in t:
             b["needs"] += 1; break
+# 2026-12-06 Sinny: SGraphs tile, mirroring the bridge tile. SGraphs has no config.json project or state.workers row,
+# so seed it here; its next step comes from state.next_steps["sgraphs"]. "site" is the live page (no repo link: not guessed).
+board.setdefault("sgraphs", {"project": "sgraphs", "tier": "build", "enabled": True, "running": 0, "queued": 0,
+                             "codex": 0, "done": 1, "needs": 0, "paused": False, "site": "https://sggraphs.natwong.dev"})
 for b in board.values():
     if not b["enabled"]: b["status"] = "off"
     elif b["needs"]: b["status"] = "needs you"
